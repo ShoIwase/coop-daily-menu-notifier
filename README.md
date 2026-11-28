@@ -6,6 +6,11 @@ Discordへの通知はこのリポジトリでは行わない（2026-11-11 変�
 
 ## 仕組み
 
+![構成図](docs/architecture/architecture.png)
+
+図は AWS 公式アイコンを同梱した [diagrams](https://diagrams.mingrammer.com/) で生成している。構成を変えたら
+[`docs/architecture/architecture.py`](docs/architecture/architecture.py) を直して再生成する（手順はスクリプト冒頭）。
+
 1. Playwrightでコープデリeフレンズ（`https://daily.coopdeli.jp/auth/login.html`）にログイン
 2. 「デイリーコープ」タブから「メインメニュー献立カレンダー（PDF）」のリンクを取得
    - このPDFは月〜金5日分・全コース（舞菜おかず／しっかりおかず／御膳／弁当／ミニ弁当）分の献立が1枚にまとまった週間カレンダー。ログイン不要で直接ダウンロード可能だが、URL（`daily_menu_XXX.pdf`の日付フォルダ）は毎回サイトを見に行かないと分からないため、都度ログインして探索している
